@@ -1,0 +1,7 @@
+environment         = "dev"
+workload_account_id = "555555555555"
+security_account_id = "222222222222"
+log_bucket_name     = "example-lz-org-log-archive"
+log_kms_key_arn     = "arn:aws:kms:us-east-1:333333333333:key/00000000-0000-0000-0000-000000000000"
+monthly_budget_usd  = 300
+alert_emails        = ["dev-team@example.com"]

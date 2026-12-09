@@ -1,0 +1,1 @@
+tflint: 0 issues (terraform recommended preset + aws ruleset)

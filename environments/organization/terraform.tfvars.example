@@ -1,0 +1,19 @@
+# Example values only. All IDs and emails are placeholders.
+home_region           = "us-east-1"
+management_account_id = "111111111111"
+log_bucket_name       = "example-lz-org-log-archive"
+account_emails = {
+  security     = "aws+security@example.com"
+  log_archive  = "aws+log-archive@example.com"
+  audit        = "aws+audit@example.com"
+  workload_dev = "aws+workload-dev@example.com"
+  workload_prd = "aws+workload-prod@example.com"
+}
+account_ids = {
+  security     = "222222222222"
+  log_archive  = "333333333333"
+  audit        = "444444444444"
+  workload_dev = "555555555555"
+  workload_prd = "666666666666"
+}
+security_alert_emails = ["security-team@example.com"]

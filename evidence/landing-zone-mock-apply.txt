@@ -1,0 +1,2602 @@
+tests/landing_zone.tftest.hcl... in progress
+  run "stage1_organization_only"... pass
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.organization.aws_organizations_account.this["audit"] will be created
+  + resource "aws_organizations_account" "this" {
+      + arn               = (known after apply)
+      + close_on_deletion = false
+      + email             = "aws+audit@example.com"
+      + govcloud_id       = (known after apply)
+      + id                = (known after apply)
+      + joined_method     = (known after apply)
+      + joined_timestamp  = (known after apply)
+      + name              = "audit"
+      + parent_id         = (known after apply)
+      + role_name         = "OrganizationAccountAccessRole"
+      + state             = (known after apply)
+      + status            = (known after apply)
+      + tags              = {
+          + "AccountKey" = "audit"
+          + "DataClass"  = "internal"
+          + "ManagedBy"  = "terraform"
+          + "Stack"      = "landing-zone"
+        }
+      + tags_all          = (known after apply)
+    }
+
+  # module.organization.aws_organizations_account.this["log_archive"] will be created
+  + resource "aws_organizations_account" "this" {
+      + arn               = (known after apply)
+      + close_on_deletion = false
+      + email             = "aws+log-archive@example.com"
+      + govcloud_id       = (known after apply)
+      + id                = (known after apply)
+      + joined_method     = (known after apply)
+      + joined_timestamp  = (known after apply)
+      + name              = "log-archive"
+      + parent_id         = (known after apply)
+      + role_name         = "OrganizationAccountAccessRole"
+      + state             = (known after apply)
+      + status            = (known after apply)
+      + tags              = {
+          + "AccountKey" = "log_archive"
+          + "DataClass"  = "internal"
+          + "ManagedBy"  = "terraform"
+          + "Stack"      = "landing-zone"
+        }
+      + tags_all          = (known after apply)
+    }
+
+  # module.organization.aws_organizations_account.this["security"] will be created
+  + resource "aws_organizations_account" "this" {
+      + arn               = (known after apply)
+      + close_on_deletion = false
+      + email             = "aws+security@example.com"
+      + govcloud_id       = (known after apply)
+      + id                = (known after apply)
+      + joined_method     = (known after apply)
+      + joined_timestamp  = (known after apply)
+      + name              = "security"
+      + parent_id         = (known after apply)
+      + role_name         = "OrganizationAccountAccessRole"
+      + state             = (known after apply)
+      + status            = (known after apply)
+      + tags              = {
+          + "AccountKey" = "security"
+          + "DataClass"  = "internal"
+          + "ManagedBy"  = "terraform"
+          + "Stack"      = "landing-zone"
+        }
+      + tags_all          = (known after apply)
+    }
+
+  # module.organization.aws_organizations_account.this["workload_dev"] will be created
+  + resource "aws_organizations_account" "this" {
+      + arn               = (known after apply)
+      + close_on_deletion = false
+      + email             = "aws+dev@example.com"
+      + govcloud_id       = (known after apply)
+      + id                = (known after apply)
+      + joined_method     = (known after apply)
+      + joined_timestamp  = (known after apply)
+      + name              = "workload-dev"
+      + parent_id         = (known after apply)
+      + role_name         = "OrganizationAccountAccessRole"
+      + state             = (known after apply)
+      + status            = (known after apply)
+      + tags              = {
+          + "AccountKey" = "workload_dev"
+          + "DataClass"  = "internal"
+          + "ManagedBy"  = "terraform"
+          + "Stack"      = "landing-zone"
+        }
+      + tags_all          = (known after apply)
+    }
+
+  # module.organization.aws_organizations_account.this["workload_prd"] will be created
+  + resource "aws_organizations_account" "this" {
+      + arn               = (known after apply)
+      + close_on_deletion = false
+      + email             = "aws+prod@example.com"
+      + govcloud_id       = (known after apply)
+      + id                = (known after apply)
+      + joined_method     = (known after apply)
+      + joined_timestamp  = (known after apply)
+      + name              = "workload-prod"
+      + parent_id         = (known after apply)
+      + role_name         = "OrganizationAccountAccessRole"
+      + state             = (known after apply)
+      + status            = (known after apply)
+      + tags              = {
+          + "AccountKey" = "workload_prd"
+          + "DataClass"  = "internal"
+          + "ManagedBy"  = "terraform"
+          + "Stack"      = "landing-zone"
+        }
+      + tags_all          = (known after apply)
+    }
+
+  # module.organization.aws_organizations_delegated_administrator.this["cloudtrail.amazonaws.com"] will be created
+  + resource "aws_organizations_delegated_administrator" "this" {
+      + account_id              = (known after apply)
+      + arn                     = (known after apply)
+      + delegation_enabled_date = (known after apply)
+      + email                   = (known after apply)
+      + id                      = (known after apply)
+      + joined_method           = (known after apply)
+      + joined_timestamp        = (known after apply)
+      + name                    = (known after apply)
+      + service_principal       = "cloudtrail.amazonaws.com"
+      + status                  = (known after apply)
+    }
+
+  # module.organization.aws_organizations_delegated_administrator.this["config.amazonaws.com"] will be created
+  + resource "aws_organizations_delegated_administrator" "this" {
+      + account_id              = (known after apply)
+      + arn                     = (known after apply)
+      + delegation_enabled_date = (known after apply)
+      + email                   = (known after apply)
+      + id                      = (known after apply)
+      + joined_method           = (known after apply)
+      + joined_timestamp        = (known after apply)
+      + name                    = (known after apply)
+      + service_principal       = "config.amazonaws.com"
+      + status                  = (known after apply)
+    }
+
+  # module.organization.aws_organizations_organization.this will be created
+  + resource "aws_organizations_organization" "this" {
+      + accounts                      = (known after apply)
+      + arn                           = (known after apply)
+      + aws_service_access_principals = [
+          + "access-analyzer.amazonaws.com",
+          + "cloudtrail.amazonaws.com",
+          + "config-multiaccountsetup.amazonaws.com",
+          + "config.amazonaws.com",
+          + "sso.amazonaws.com",
+        ]
+      + enabled_policy_types          = [
+          + "SERVICE_CONTROL_POLICY",
+        ]
+      + feature_set                   = "ALL"
+      + id                            = (known after apply)
+      + master_account_arn            = (known after apply)
+      + master_account_email          = (known after apply)
+      + master_account_id             = (known after apply)
+      + master_account_name           = (known after apply)
+      + non_master_accounts           = (known after apply)
+      + roots                         = (known after apply)
+    }
+
+  # module.organization.aws_organizations_organizational_unit.child["nonprod"] will be created
+  + resource "aws_organizations_organizational_unit" "child" {
+      + accounts  = (known after apply)
+      + arn       = (known after apply)
+      + id        = (known after apply)
+      + name      = "NonProd"
+      + parent_id = (known after apply)
+      + tags      = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all  = (known after apply)
+    }
+
+  # module.organization.aws_organizations_organizational_unit.child["prod"] will be created
+  + resource "aws_organizations_organizational_unit" "child" {
+      + accounts  = (known after apply)
+      + arn       = (known after apply)
+      + id        = (known after apply)
+      + name      = "Prod"
+      + parent_id = (known after apply)
+      + tags      = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all  = (known after apply)
+    }
+
+  # module.organization.aws_organizations_organizational_unit.top["security"] will be created
+  + resource "aws_organizations_organizational_unit" "top" {
+      + accounts  = (known after apply)
+      + arn       = (known after apply)
+      + id        = (known after apply)
+      + name      = "Security"
+      + parent_id = (known after apply)
+      + tags      = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all  = (known after apply)
+    }
+
+  # module.organization.aws_organizations_organizational_unit.top["suspended"] will be created
+  + resource "aws_organizations_organizational_unit" "top" {
+      + accounts  = (known after apply)
+      + arn       = (known after apply)
+      + id        = (known after apply)
+      + name      = "Suspended"
+      + parent_id = (known after apply)
+      + tags      = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all  = (known after apply)
+    }
+
+  # module.organization.aws_organizations_organizational_unit.top["workloads"] will be created
+  + resource "aws_organizations_organizational_unit" "top" {
+      + accounts  = (known after apply)
+      + arn       = (known after apply)
+      + id        = (known after apply)
+      + name      = "Workloads"
+      + parent_id = (known after apply)
+      + tags      = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all  = (known after apply)
+    }
+
+  # module.organization.aws_organizations_policy.scp["deny-ec2-unapproved-regions"] will be created
+  + resource "aws_organizations_policy" "scp" {
+      + arn         = (known after apply)
+      + content     = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "ec2:RunInstances"
+                      + Condition = {
+                          + ArnNotLike      = {
+                              + "aws:PrincipalArn" = [
+                                  + "arn:aws:iam::*:role/LZ-BreakGlass",
+                                ]
+                            }
+                          + StringNotEquals = {
+                              + "aws:RequestedRegion" = [
+                                  + "us-east-1",
+                                ]
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + Resource  = "*"
+                      + Sid       = "DenyRunInstancesOutsideUsEast1"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + description = "EC2 instances only in us-east-1"
+      + id          = (known after apply)
+      + name        = "deny-ec2-unapproved-regions"
+      + tags        = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all    = (known after apply)
+      + type        = "SERVICE_CONTROL_POLICY"
+    }
+
+  # module.organization.aws_organizations_policy.scp["deny-iam-access-keys"] will be created
+  + resource "aws_organizations_policy" "scp" {
+      + arn         = (known after apply)
+      + content     = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = [
+                          + "iam:CreateAccessKey",
+                          + "iam:UpdateAccessKey",
+                        ]
+                      + Condition = {
+                          + ArnNotLike = {
+                              + "aws:PrincipalArn" = [
+                                  + "arn:aws:iam::*:role/LZ-PlatformAdmin",
+                                  + "arn:aws:iam::*:role/LZ-BreakGlass",
+                                ]
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + Resource  = "*"
+                      + Sid       = "DenyLongLivedAccessKeysForNonAdmins"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + description = "No long-lived IAM access keys except for platform admins"
+      + id          = (known after apply)
+      + name        = "deny-iam-access-keys"
+      + tags        = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all    = (known after apply)
+      + type        = "SERVICE_CONTROL_POLICY"
+    }
+
+  # module.organization.aws_organizations_policy.scp["deny-root-user"] will be created
+  + resource "aws_organizations_policy" "scp" {
+      + arn         = (known after apply)
+      + content     = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "*"
+                      + Condition = {
+                          + ArnLike = {
+                              + "aws:PrincipalArn" = [
+                                  + "arn:aws:iam::*:root",
+                                ]
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + Resource  = "*"
+                      + Sid       = "DenyAllActionsByMemberAccountRootUser"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + description = "Member-account root users cannot act"
+      + id          = (known after apply)
+      + name        = "deny-root-user"
+      + tags        = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all    = (known after apply)
+      + type        = "SERVICE_CONTROL_POLICY"
+    }
+
+  # module.organization.aws_organizations_policy.scp["protect-security-baseline"] will be created
+  + resource "aws_organizations_policy" "scp" {
+      + arn         = (known after apply)
+      + content     = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = [
+                          + "cloudtrail:StopLogging",
+                          + "cloudtrail:DeleteTrail",
+                          + "cloudtrail:UpdateTrail",
+                          + "cloudtrail:PutEventSelectors",
+                          + "config:StopConfigurationRecorder",
+                          + "config:DeleteConfigurationRecorder",
+                          + "config:DeleteDeliveryChannel",
+                          + "config:DeleteConfigurationAggregator",
+                          + "access-analyzer:DeleteAnalyzer",
+                        ]
+                      + Condition = {
+                          + ArnNotLike = {
+                              + "aws:PrincipalArn" = [
+                                  + "arn:aws:iam::*:role/LZ-PlatformAdmin",
+                                  + "arn:aws:iam::*:role/LZ-BreakGlass",
+                                ]
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + Resource  = "*"
+                      + Sid       = "ProtectAuditTrailAndConfig"
+                    },
+                  + {
+                      + Action   = "organizations:LeaveOrganization"
+                      + Effect   = "Deny"
+                      + Resource = "*"
+                      + Sid      = "DenyLeavingTheOrganization"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + description = "CloudTrail/Config/Access Analyzer cannot be disabled; accounts cannot leave the org"
+      + id          = (known after apply)
+      + name        = "protect-security-baseline"
+      + tags        = {
+          + "DataClass" = "internal"
+          + "ManagedBy" = "terraform"
+          + "Stack"     = "landing-zone"
+        }
+      + tags_all    = (known after apply)
+      + type        = "SERVICE_CONTROL_POLICY"
+    }
+
+  # module.organization.aws_organizations_policy_attachment.scp["deny-ec2-unapproved-regions:workloads"] will be created
+  + resource "aws_organizations_policy_attachment" "scp" {
+      + id        = (known after apply)
+      + policy_id = (known after apply)
+      + target_id = (known after apply)
+    }
+
+  # module.organization.aws_organizations_policy_attachment.scp["deny-iam-access-keys:security"] will be created
+  + resource "aws_organizations_policy_attachment" "scp" {
+      + id        = (known after apply)
+      + policy_id = (known after apply)
+      + target_id = (known after apply)
+    }
+
+  # module.organization.aws_organizations_policy_attachment.scp["deny-iam-access-keys:workloads"] will be created
+  + resource "aws_organizations_policy_attachment" "scp" {
+      + id        = (known after apply)
+      + policy_id = (known after apply)
+      + target_id = (known after apply)
+    }
+
+  # module.organization.aws_organizations_policy_attachment.scp["deny-root-user:root"] will be created
+  + resource "aws_organizations_policy_attachment" "scp" {
+      + id        = (known after apply)
+      + policy_id = (known after apply)
+      + target_id = (known after apply)
+    }
+
+  # module.organization.aws_organizations_policy_attachment.scp["protect-security-baseline:root"] will be created
+  + resource "aws_organizations_policy_attachment" "scp" {
+      + id        = (known after apply)
+      + policy_id = (known after apply)
+      + target_id = (known after apply)
+    }
+
+Plan: 22 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + account_ids     = {
+      + audit        = (known after apply)
+      + log_archive  = (known after apply)
+      + security     = (known after apply)
+      + workload_dev = (known after apply)
+      + workload_prd = (known after apply)
+    }
+  + organization_id = (known after apply)
+
+
+Warning: Resource targeting is in effect
+
+You are creating a plan with the -target option, which means that the result
+of this plan may not represent all of the changes requested by the current
+configuration.
+
+The -target option is not for routine use, and is provided only for
+exceptional situations such as recovering from errors or mistakes, or when
+Terraform specifically suggests to use it as part of an error message.
+
+  run "full_landing_zone"... pass
+
+# module.config_aggregator.aws_config_configuration_aggregator.org:
+resource "aws_config_configuration_aggregator" "org" {
+    arn      = "bt7quood"
+    id       = "uyt28q7r"
+    name     = "org-aggregator"
+    region   = "4xmoqeg8"
+    tags     = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all = {}
+
+    organization_aggregation_source {
+        all_regions = true
+        role_arn    = "arn:aws:iam::444444444444:role/mock"
+    }
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["access-keys-rotated"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "aqwj7zd3"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "gkhi098k"
+    input_parameters  = jsonencode(
+        {
+            maxAccessKeyAge = "90"
+        }
+    )
+    name              = "access-keys-rotated"
+    region            = "z2mokffk"
+    rule_identifier   = "ACCESS_KEYS_ROTATED"
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["cloudtrail-enabled"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "wnik2crb"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "rykkceg8"
+    name              = "cloudtrail-enabled"
+    region            = "anflm280"
+    rule_identifier   = "CLOUD_TRAIL_ENABLED"
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["encrypted-volumes"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "e7whc73b"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "6rs44wq3"
+    name              = "encrypted-volumes"
+    region            = "52b2dsrk"
+    rule_identifier   = "ENCRYPTED_VOLUMES"
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["iam-root-access-key-check"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "xbj890zh"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "pcy38lgx"
+    name              = "iam-root-access-key-check"
+    region            = "mv88pvzi"
+    rule_identifier   = "IAM_ROOT_ACCESS_KEY_CHECK"
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["iam-user-mfa-enabled"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "uckdep4w"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "da42j2dh"
+    name              = "iam-user-mfa-enabled"
+    region            = "cynxygwg"
+    rule_identifier   = "IAM_USER_MFA_ENABLED"
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["restricted-ssh"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "zptxgsx3"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "altwl2te"
+    name              = "restricted-ssh"
+    region            = "qcmzzesz"
+    rule_identifier   = "INCOMING_SSH_DISABLED"
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["root-account-mfa-enabled"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "2b0yyk0a"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "aisfo4y3"
+    name              = "root-account-mfa-enabled"
+    region            = "dxjx6jpu"
+    rule_identifier   = "ROOT_ACCOUNT_MFA_ENABLED"
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["s3-bucket-public-read-prohibited"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "t3fsf49y"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "87sjzxob"
+    name              = "s3-bucket-public-read-prohibited"
+    region            = "l8x1rqqv"
+    rule_identifier   = "S3_BUCKET_PUBLIC_READ_PROHIBITED"
+}
+
+# module.config_aggregator.aws_config_organization_managed_rule.this["s3-bucket-ssl-requests-only"]:
+resource "aws_config_organization_managed_rule" "this" {
+    arn               = "13xadl6a"
+    excluded_accounts = [
+        "111111111111",
+    ]
+    id                = "7c6j4gjv"
+    name              = "s3-bucket-ssl-requests-only"
+    region            = "8ljoycqm"
+    rule_identifier   = "S3_BUCKET_SSL_REQUESTS_ONLY"
+}
+
+# module.config_aggregator.aws_iam_role.aggregator:
+resource "aws_iam_role" "aggregator" {
+    arn                 = "arn:aws:iam::444444444444:role/mock"
+    assume_role_policy  = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "config.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date         = "wog8csql"
+    id                  = "nqfhpzbg"
+    managed_policy_arns = []
+    name                = "LZ-ConfigAggregator"
+    name_prefix         = "v5aj7e8v"
+    tags                = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all            = {}
+    unique_id           = "x16c3yyq"
+}
+
+# module.config_aggregator.aws_iam_role_policy_attachment.aggregator:
+resource "aws_iam_role_policy_attachment" "aggregator" {
+    id         = "up45tnom"
+    policy_arn = "arn:aws:iam::aws:policy/service-role/AWSConfigRoleForOrganizations"
+    role       = "LZ-ConfigAggregator"
+}
+# module.config_recorder_audit.aws_config_configuration_recorder.this:
+resource "aws_config_configuration_recorder" "this" {
+    id       = "wmsb9sju"
+    name     = "default"
+    region   = "nibpn98v"
+    role_arn = "arn:aws:iam::444444444444:role/mock"
+
+    recording_group {
+        all_supported                 = true
+        include_global_resource_types = true
+    }
+}
+
+# module.config_recorder_audit.aws_config_configuration_recorder_status.this:
+resource "aws_config_configuration_recorder_status" "this" {
+    id         = "jp4elvpf"
+    is_enabled = true
+    name       = "default"
+    region     = "brl9g48c"
+}
+
+# module.config_recorder_audit.aws_config_delivery_channel.this:
+resource "aws_config_delivery_channel" "this" {
+    id             = "kg60to67"
+    name           = "default"
+    region         = "9inqidrd"
+    s3_bucket_name = "example-lz-org-log-archive"
+    s3_kms_key_arn = "arn:aws:kms:us-east-1:333333333333:key/mock"
+
+    snapshot_delivery_properties {
+        delivery_frequency = "TwentyFour_Hours"
+    }
+}
+
+# module.config_recorder_audit.aws_iam_role.config:
+resource "aws_iam_role" "config" {
+    arn                 = "arn:aws:iam::444444444444:role/mock"
+    assume_role_policy  = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "config.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date         = "2hztizes"
+    id                  = "me5n3pmg"
+    managed_policy_arns = []
+    name                = "LZ-ConfigRecorder"
+    name_prefix         = "w8awh0ex"
+    tags                = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all            = {}
+    unique_id           = "qoj56zqb"
+}
+
+# module.config_recorder_audit.aws_iam_role_policy_attachment.config:
+resource "aws_iam_role_policy_attachment" "config" {
+    id         = "zn3ppn9c"
+    policy_arn = "arn:aws:iam::aws:policy/service-role/AWS_ConfigRole"
+    role       = "LZ-ConfigRecorder"
+}
+# module.config_recorder_log_archive.aws_config_configuration_recorder.this:
+resource "aws_config_configuration_recorder" "this" {
+    id       = "c02q1ok7"
+    name     = "default"
+    region   = "1egul5q3"
+    role_arn = "arn:aws:iam::333333333333:role/mock"
+
+    recording_group {
+        all_supported                 = true
+        include_global_resource_types = true
+    }
+}
+
+# module.config_recorder_log_archive.aws_config_configuration_recorder_status.this:
+resource "aws_config_configuration_recorder_status" "this" {
+    id         = "u4o8honh"
+    is_enabled = true
+    name       = "default"
+    region     = "ulzpeav3"
+}
+
+# module.config_recorder_log_archive.aws_config_delivery_channel.this:
+resource "aws_config_delivery_channel" "this" {
+    id             = "ulboe640"
+    name           = "default"
+    region         = "2pjx359x"
+    s3_bucket_name = "example-lz-org-log-archive"
+    s3_kms_key_arn = "arn:aws:kms:us-east-1:333333333333:key/mock"
+
+    snapshot_delivery_properties {
+        delivery_frequency = "TwentyFour_Hours"
+    }
+}
+
+# module.config_recorder_log_archive.aws_iam_role.config:
+resource "aws_iam_role" "config" {
+    arn                 = "arn:aws:iam::333333333333:role/mock"
+    assume_role_policy  = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "config.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date         = "8cmnlu5z"
+    id                  = "7j8cejcl"
+    managed_policy_arns = []
+    name                = "LZ-ConfigRecorder"
+    name_prefix         = "94cvunsi"
+    tags                = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all            = {}
+    unique_id           = "5r9ozyz8"
+}
+
+# module.config_recorder_log_archive.aws_iam_role_policy_attachment.config:
+resource "aws_iam_role_policy_attachment" "config" {
+    id         = "ije8xps5"
+    policy_arn = "arn:aws:iam::aws:policy/service-role/AWS_ConfigRole"
+    role       = "LZ-ConfigRecorder"
+}
+# module.config_recorder_security.aws_config_configuration_recorder.this:
+resource "aws_config_configuration_recorder" "this" {
+    id       = "y0vb141r"
+    name     = "default"
+    region   = "7fxys6in"
+    role_arn = "arn:aws:iam::222222222222:role/mock"
+
+    recording_group {
+        all_supported                 = true
+        include_global_resource_types = true
+    }
+}
+
+# module.config_recorder_security.aws_config_configuration_recorder_status.this:
+resource "aws_config_configuration_recorder_status" "this" {
+    id         = "pek8jbjw"
+    is_enabled = true
+    name       = "default"
+    region     = "cdj1fgmh"
+}
+
+# module.config_recorder_security.aws_config_delivery_channel.this:
+resource "aws_config_delivery_channel" "this" {
+    id             = "xxcoqe0i"
+    name           = "default"
+    region         = "k8zllni4"
+    s3_bucket_name = "example-lz-org-log-archive"
+    s3_kms_key_arn = "arn:aws:kms:us-east-1:333333333333:key/mock"
+
+    snapshot_delivery_properties {
+        delivery_frequency = "TwentyFour_Hours"
+    }
+}
+
+# module.config_recorder_security.aws_iam_role.config:
+resource "aws_iam_role" "config" {
+    arn                 = "arn:aws:iam::222222222222:role/mock"
+    assume_role_policy  = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "config.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date         = "sqnmtpqw"
+    id                  = "5o511ifk"
+    managed_policy_arns = []
+    name                = "LZ-ConfigRecorder"
+    name_prefix         = "4igonrnc"
+    tags                = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all            = {}
+    unique_id           = "xt7tkufz"
+}
+
+# module.config_recorder_security.aws_iam_role_policy_attachment.config:
+resource "aws_iam_role_policy_attachment" "config" {
+    id         = "qne94ph2"
+    policy_arn = "arn:aws:iam::aws:policy/service-role/AWS_ConfigRole"
+    role       = "LZ-ConfigRecorder"
+}
+# module.iam_baseline_audit.aws_accessanalyzer_analyzer.account:
+resource "aws_accessanalyzer_analyzer" "account" {
+    analyzer_name = "lz-account-analyzer"
+    arn           = "r862wuyn"
+    id            = "2rmybg8r"
+    region        = "k76v2856"
+    tags          = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all      = {}
+    type          = "ACCOUNT"
+}
+
+# module.iam_baseline_audit.aws_iam_account_password_policy.this:
+resource "aws_iam_account_password_policy" "this" {
+    allow_users_to_change_password = true
+    expire_passwords               = false
+    hard_expiry                    = false
+    id                             = "s1gky0xi"
+    max_password_age               = 90
+    minimum_password_length        = 14
+    password_reuse_prevention      = 24
+    require_lowercase_characters   = true
+    require_numbers                = true
+    require_symbols                = true
+    require_uppercase_characters   = true
+}
+
+# module.iam_baseline_audit.aws_iam_policy.network_admin:
+resource "aws_iam_policy" "network_admin" {
+    arn              = "arn:aws:iam::444444444444:policy/mock"
+    attachment_count = 0
+    description      = "Create VPCs and security groups in approved regions only."
+    id               = "lk25i8v4"
+    name             = "LZ-NetworkAdmin"
+    name_prefix      = "z452hxfs"
+    policy           = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = [
+                        "ec2:CreateVpc",
+                        "ec2:CreateSecurityGroup",
+                    ]
+                    Condition = {
+                        StringEquals = {
+                            "aws:RequestedRegion" = [
+                                "us-east-1",
+                            ]
+                        }
+                    }
+                    Effect    = "Allow"
+                    Resource  = "*"
+                    Sid       = "CreateNetworkPrimitives"
+                },
+                {
+                    Action    = "ec2:CreateTags"
+                    Condition = {
+                        StringEquals = {
+                            "ec2:CreateAction" = [
+                                "CreateVpc",
+                                "CreateSecurityGroup",
+                            ]
+                        }
+                    }
+                    Effect    = "Allow"
+                    Resource  = "*"
+                    Sid       = "TagOnlyAtCreation"
+                },
+                {
+                    Action   = [
+                        "ec2:DescribeVpcs",
+                        "ec2:DescribeSecurityGroups",
+                        "ec2:DescribeSubnets",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "*"
+                    Sid      = "ReadNetworkState"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    policy_id        = "n4t50648"
+    tags             = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all         = {}
+}
+
+# module.iam_baseline_audit.aws_iam_role.auditor:
+resource "aws_iam_role" "auditor" {
+    arn                  = "arn:aws:iam::444444444444:role/mock"
+    assume_role_policy   = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Condition = {
+                        Bool            = {
+                            "aws:MultiFactorAuthPresent" = "true"
+                        }
+                        NumericLessThan = {
+                            "aws:MultiFactorAuthAge" = "3600"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        AWS = [
+                            "arn:aws:iam::222222222222:root",
+                        ]
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date          = "gr182wc6"
+    description          = "Read-only security audit: configuration metadata, no access to data contents."
+    id                   = "107a7oqx"
+    managed_policy_arns  = []
+    max_session_duration = 3600
+    name                 = "LZ-Auditor"
+    name_prefix          = "owxafv6r"
+    tags                 = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all             = {}
+    unique_id            = "sg573ukn"
+}
+
+# module.iam_baseline_audit.aws_iam_role.network_admin:
+resource "aws_iam_role" "network_admin" {
+    arn                  = "arn:aws:iam::444444444444:role/mock"
+    assume_role_policy   = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Condition = {
+                        Bool            = {
+                            "aws:MultiFactorAuthPresent" = "true"
+                        }
+                        NumericLessThan = {
+                            "aws:MultiFactorAuthAge" = "3600"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        AWS = [
+                            "arn:aws:iam::222222222222:root",
+                        ]
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date          = "gvvc58o3"
+    id                   = "tkonqt5e"
+    managed_policy_arns  = []
+    max_session_duration = 3600
+    name                 = "LZ-NetworkAdmin"
+    name_prefix          = "oc9kusa9"
+    tags                 = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all             = {}
+    unique_id            = "2mkxbur0"
+}
+
+# module.iam_baseline_audit.aws_iam_role_policy_attachment.auditor["arn:aws:iam::aws:policy/SecurityAudit"]:
+resource "aws_iam_role_policy_attachment" "auditor" {
+    id         = "wosfnmzr"
+    policy_arn = "arn:aws:iam::aws:policy/SecurityAudit"
+    role       = "LZ-Auditor"
+}
+
+# module.iam_baseline_audit.aws_iam_role_policy_attachment.auditor["arn:aws:iam::aws:policy/job-function/ViewOnlyAccess"]:
+resource "aws_iam_role_policy_attachment" "auditor" {
+    id         = "qixawm95"
+    policy_arn = "arn:aws:iam::aws:policy/job-function/ViewOnlyAccess"
+    role       = "LZ-Auditor"
+}
+
+# module.iam_baseline_audit.aws_iam_role_policy_attachment.network_admin:
+resource "aws_iam_role_policy_attachment" "network_admin" {
+    id         = "gfu98c1z"
+    policy_arn = "arn:aws:iam::444444444444:policy/mock"
+    role       = "LZ-NetworkAdmin"
+}
+# module.log_archive.data.aws_caller_identity.current:
+data "aws_caller_identity" "current" {
+    account_id = "333333333333"
+    arn        = "zgxvn1wi"
+    id         = "dvdnv88f"
+    user_id    = "8zyqt86u"
+}
+
+# module.log_archive.aws_kms_alias.logs:
+resource "aws_kms_alias" "logs" {
+    arn            = "l748oirq"
+    id             = "8zf5umql"
+    name           = "alias/org-log-archive"
+    name_prefix    = "mxob3h5o"
+    region         = "7wc3qlti"
+    target_key_arn = "qda99mqa"
+    target_key_id  = "i6snktcl"
+}
+
+# module.log_archive.aws_kms_key.logs:
+resource "aws_kms_key" "logs" {
+    arn                     = "arn:aws:kms:us-east-1:333333333333:key/mock"
+    deletion_window_in_days = 30
+    description             = "CMK for the organization log archive"
+    enable_key_rotation     = true
+    id                      = "tmpy246w"
+    key_id                  = "i6snktcl"
+    multi_region            = false
+    policy                  = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "kms:*"
+                    Effect    = "Allow"
+                    Principal = {
+                        AWS = "arn:aws:iam::333333333333:root"
+                    }
+                    Resource  = "*"
+                    Sid       = "KeyAdministration"
+                },
+                {
+                    Action    = "kms:GenerateDataKey*"
+                    Condition = {
+                        StringLike = {
+                            "kms:EncryptionContext:aws:cloudtrail:arn" = [
+                                "arn:aws:cloudtrail:*:111111111111:trail/org-trail",
+                                "arn:aws:cloudtrail:*:222222222222:trail/org-trail",
+                            ]
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "cloudtrail.amazonaws.com"
+                    }
+                    Resource  = "*"
+                    Sid       = "CloudTrailEncrypt"
+                },
+                {
+                    Action    = "kms:DescribeKey"
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = [
+                            "cloudtrail.amazonaws.com",
+                            "config.amazonaws.com",
+                        ]
+                    }
+                    Resource  = "*"
+                    Sid       = "ServicesDescribeKey"
+                },
+                {
+                    Action    = [
+                        "kms:Decrypt",
+                        "kms:GenerateDataKey",
+                    ]
+                    Condition = {
+                        StringEquals = {
+                            "aws:SourceOrgID" = "o-mock123456"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "config.amazonaws.com"
+                    }
+                    Resource  = "*"
+                    Sid       = "ConfigEncrypt"
+                },
+                {
+                    Action    = [
+                        "kms:Decrypt",
+                        "kms:ReEncryptFrom",
+                    ]
+                    Condition = {
+                        Null = {
+                            "kms:EncryptionContext:aws:cloudtrail:arn" = "false"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        AWS = [
+                            "arn:aws:iam::444444444444:root",
+                            "arn:aws:iam::222222222222:root",
+                        ]
+                    }
+                    Resource  = "*"
+                    Sid       = "ReadersDecryptTrailLogs"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    region                  = "zcxetkmr"
+    rotation_period_in_days = 0
+    tags                    = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                = {}
+}
+
+# module.log_archive.aws_s3_bucket.access_logs:
+resource "aws_s3_bucket" "access_logs" {
+    acceleration_status         = "1o4l1kq5"
+    acl                         = "o054lu44"
+    arn                         = "arn:aws:s3:::example-lz-org-log-archive"
+    bucket                      = "example-lz-org-log-archive-access"
+    bucket_domain_name          = "ynrf00d6"
+    bucket_namespace            = "pm4dffh0"
+    bucket_prefix               = "0pp901lp"
+    bucket_region               = "y3702y8b"
+    bucket_regional_domain_name = "gsh4bm67"
+    hosted_zone_id              = "wawb7nje"
+    id                          = "nrewmhhn"
+    object_lock_enabled         = false
+    policy                      = "5twbouiw"
+    region                      = "xhmahayz"
+    request_payer               = "6j3azc7l"
+    tags                        = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                    = {}
+    website_domain              = "szbqdt9v"
+    website_endpoint            = "yxewiphk"
+}
+
+# module.log_archive.aws_s3_bucket.logs:
+resource "aws_s3_bucket" "logs" {
+    acceleration_status         = "42ggzgc3"
+    acl                         = "3t0l7oro"
+    arn                         = "arn:aws:s3:::example-lz-org-log-archive"
+    bucket                      = "example-lz-org-log-archive"
+    bucket_domain_name          = "27edh5np"
+    bucket_namespace            = "oercpza4"
+    bucket_prefix               = "zg0890ma"
+    bucket_region               = "z29z8isr"
+    bucket_regional_domain_name = "6huvkzb3"
+    hosted_zone_id              = "v00oxxyb"
+    id                          = "4j9rrfwu"
+    object_lock_enabled         = true
+    policy                      = "sd7ojq69"
+    region                      = "cwt1aztf"
+    request_payer               = "eu7khsg4"
+    tags                        = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                    = {}
+    website_domain              = "jnvnjxcl"
+    website_endpoint            = "3hn2s0tv"
+}
+
+# module.log_archive.aws_s3_bucket_lifecycle_configuration.access_logs:
+resource "aws_s3_bucket_lifecycle_configuration" "access_logs" {
+    bucket                                 = "nrewmhhn"
+    expected_bucket_owner                  = "qv3wbefx"
+    id                                     = "px4j72z7"
+    region                                 = "9takk6u1"
+    transition_default_minimum_object_size = "ugnceod5"
+
+    rule {
+        id     = "expire"
+        prefix = "wqse73d5"
+        status = "Enabled"
+
+        abort_incomplete_multipart_upload {
+            days_after_initiation = 7
+        }
+
+        expiration {
+            days                         = 2555
+            expired_object_delete_marker = false
+        }
+
+        filter {
+            object_size_greater_than = 0
+            object_size_less_than    = 0
+            prefix                   = "vr14w550"
+        }
+
+        noncurrent_version_expiration {
+            noncurrent_days = 30
+        }
+    }
+}
+
+# module.log_archive.aws_s3_bucket_lifecycle_configuration.logs:
+resource "aws_s3_bucket_lifecycle_configuration" "logs" {
+    bucket                                 = "4j9rrfwu"
+    expected_bucket_owner                  = "gxc9hjp2"
+    id                                     = "c857lj1e"
+    region                                 = "allsmybt"
+    transition_default_minimum_object_size = "722j7vyi"
+
+    rule {
+        id     = "archive-then-expire"
+        prefix = "1ct6jl4r"
+        status = "Enabled"
+
+        abort_incomplete_multipart_upload {
+            days_after_initiation = 7
+        }
+
+        expiration {
+            days                         = 2555
+            expired_object_delete_marker = false
+        }
+
+        filter {
+            object_size_greater_than = 0
+            object_size_less_than    = 0
+            prefix                   = "dnkfzjp4"
+        }
+
+        noncurrent_version_expiration {
+            noncurrent_days = 90
+        }
+
+        transition {
+            days          = 90
+            storage_class = "GLACIER"
+        }
+    }
+}
+
+# module.log_archive.aws_s3_bucket_logging.logs:
+resource "aws_s3_bucket_logging" "logs" {
+    bucket        = "4j9rrfwu"
+    id            = "cd9vwqwk"
+    region        = "qs0xc0ck"
+    target_bucket = "nrewmhhn"
+    target_prefix = "s3-access/"
+}
+
+# module.log_archive.aws_s3_bucket_object_lock_configuration.logs[0]:
+resource "aws_s3_bucket_object_lock_configuration" "logs" {
+    bucket = "4j9rrfwu"
+    id     = "0x7fr3my"
+    region = "ethlt2ne"
+
+    rule {
+        default_retention {
+            days = 365
+            mode = "GOVERNANCE"
+        }
+    }
+}
+
+# module.log_archive.aws_s3_bucket_ownership_controls.logs:
+resource "aws_s3_bucket_ownership_controls" "logs" {
+    bucket = "4j9rrfwu"
+    id     = "apbl2yv4"
+    region = "84oavc58"
+
+    rule {
+        object_ownership = "BucketOwnerEnforced"
+    }
+}
+
+# module.log_archive.aws_s3_bucket_policy.access_logs:
+resource "aws_s3_bucket_policy" "access_logs" {
+    bucket = "nrewmhhn"
+    id     = "us2msehn"
+    policy = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "s3:PutObject"
+                    Condition = {
+                        ArnLike      = {
+                            "aws:SourceArn" = "arn:aws:s3:::example-lz-org-log-archive"
+                        }
+                        StringEquals = {
+                            "aws:SourceAccount" = "333333333333"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "logging.s3.amazonaws.com"
+                    }
+                    Resource  = "arn:aws:s3:::example-lz-org-log-archive/*"
+                    Sid       = "S3ServerAccessLogs"
+                },
+                {
+                    Action    = "s3:*"
+                    Condition = {
+                        Bool = {
+                            "aws:SecureTransport" = "false"
+                        }
+                    }
+                    Effect    = "Deny"
+                    Principal = "*"
+                    Resource  = [
+                        "arn:aws:s3:::example-lz-org-log-archive",
+                        "arn:aws:s3:::example-lz-org-log-archive/*",
+                    ]
+                    Sid       = "DenyInsecureTransport"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    region = "zwhfh6jh"
+}
+
+# module.log_archive.aws_s3_bucket_policy.logs:
+resource "aws_s3_bucket_policy" "logs" {
+    bucket = "4j9rrfwu"
+    id     = "nxptq6r1"
+    policy = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "s3:GetBucketAcl"
+                    Condition = {
+                        StringLike = {
+                            "aws:SourceArn" = [
+                                "arn:aws:cloudtrail:*:111111111111:trail/org-trail",
+                                "arn:aws:cloudtrail:*:222222222222:trail/org-trail",
+                            ]
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "cloudtrail.amazonaws.com"
+                    }
+                    Resource  = "arn:aws:s3:::example-lz-org-log-archive"
+                    Sid       = "CloudTrailAclCheck"
+                },
+                {
+                    Action    = "s3:PutObject"
+                    Condition = {
+                        StringEquals = {
+                            "s3:x-amz-acl" = "bucket-owner-full-control"
+                        }
+                        StringLike   = {
+                            "aws:SourceArn" = [
+                                "arn:aws:cloudtrail:*:111111111111:trail/org-trail",
+                                "arn:aws:cloudtrail:*:222222222222:trail/org-trail",
+                            ]
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "cloudtrail.amazonaws.com"
+                    }
+                    Resource  = [
+                        "arn:aws:s3:::example-lz-org-log-archive/AWSLogs/o-mock123456/*",
+                        "arn:aws:s3:::example-lz-org-log-archive/AWSLogs/111111111111/*",
+                        "arn:aws:s3:::example-lz-org-log-archive/AWSLogs/222222222222/*",
+                    ]
+                    Sid       = "CloudTrailWriteOrgAndOwnerLogs"
+                },
+                {
+                    Action    = [
+                        "s3:GetBucketAcl",
+                        "s3:ListBucket",
+                    ]
+                    Condition = {
+                        StringEquals = {
+                            "aws:SourceOrgID" = "o-mock123456"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "config.amazonaws.com"
+                    }
+                    Resource  = "arn:aws:s3:::example-lz-org-log-archive"
+                    Sid       = "ConfigAclAndList"
+                },
+                {
+                    Action    = "s3:PutObject"
+                    Condition = {
+                        StringEquals = {
+                            "aws:SourceOrgID" = "o-mock123456"
+                            "s3:x-amz-acl"    = "bucket-owner-full-control"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "config.amazonaws.com"
+                    }
+                    Resource  = "arn:aws:s3:::example-lz-org-log-archive/AWSLogs/*/Config/*"
+                    Sid       = "ConfigWrite"
+                },
+                {
+                    Action    = "s3:*"
+                    Condition = {
+                        Bool = {
+                            "aws:SecureTransport" = "false"
+                        }
+                    }
+                    Effect    = "Deny"
+                    Principal = "*"
+                    Resource  = [
+                        "arn:aws:s3:::example-lz-org-log-archive",
+                        "arn:aws:s3:::example-lz-org-log-archive/*",
+                    ]
+                    Sid       = "DenyInsecureTransport"
+                },
+                {
+                    Action    = [
+                        "s3:DeleteObject",
+                        "s3:DeleteObjectVersion",
+                        "s3:PutLifecycleConfiguration",
+                    ]
+                    Condition = {
+                        ArnNotLike = {
+                            "aws:PrincipalArn" = [
+                                "arn:aws:iam::*:role/LZ-BreakGlass",
+                                "arn:aws:iam::*:role/LZ-PlatformAdmin",
+                            ]
+                        }
+                    }
+                    Effect    = "Deny"
+                    Principal = "*"
+                    Resource  = [
+                        "arn:aws:s3:::example-lz-org-log-archive",
+                        "arn:aws:s3:::example-lz-org-log-archive/*",
+                    ]
+                    Sid       = "DenyLogDeletion"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    region = "zdmg9atu"
+}
+
+# module.log_archive.aws_s3_bucket_public_access_block.access_logs:
+resource "aws_s3_bucket_public_access_block" "access_logs" {
+    block_public_acls       = true
+    block_public_policy     = true
+    bucket                  = "nrewmhhn"
+    id                      = "ewvfaty7"
+    ignore_public_acls      = true
+    region                  = "10i43ak9"
+    restrict_public_buckets = true
+}
+
+# module.log_archive.aws_s3_bucket_public_access_block.logs:
+resource "aws_s3_bucket_public_access_block" "logs" {
+    block_public_acls       = true
+    block_public_policy     = true
+    bucket                  = "4j9rrfwu"
+    id                      = "oz1zo6to"
+    ignore_public_acls      = true
+    region                  = "jt94c2s5"
+    restrict_public_buckets = true
+}
+
+# module.log_archive.aws_s3_bucket_server_side_encryption_configuration.access_logs:
+resource "aws_s3_bucket_server_side_encryption_configuration" "access_logs" {
+    bucket = "nrewmhhn"
+    id     = "icdhx587"
+    region = "yf5vfqz0"
+
+    rule {
+        blocked_encryption_types = []
+        bucket_key_enabled       = false
+
+        apply_server_side_encryption_by_default {
+            kms_master_key_id = "q6iiopxw"
+            sse_algorithm     = "AES256"
+        }
+    }
+}
+
+# module.log_archive.aws_s3_bucket_server_side_encryption_configuration.logs:
+resource "aws_s3_bucket_server_side_encryption_configuration" "logs" {
+    bucket = "4j9rrfwu"
+    id     = "39xfkamv"
+    region = "4cdxalbf"
+
+    rule {
+        blocked_encryption_types = []
+        bucket_key_enabled       = true
+
+        apply_server_side_encryption_by_default {
+            kms_master_key_id = "arn:aws:kms:us-east-1:333333333333:key/mock"
+            sse_algorithm     = "aws:kms"
+        }
+    }
+}
+
+# module.log_archive.aws_s3_bucket_versioning.access_logs:
+resource "aws_s3_bucket_versioning" "access_logs" {
+    bucket = "nrewmhhn"
+    id     = "l3j6uwp2"
+    region = "a6l2q8o6"
+
+    versioning_configuration {
+        mfa_delete = "pvhx9hld"
+        status     = "Enabled"
+    }
+}
+
+# module.log_archive.aws_s3_bucket_versioning.logs:
+resource "aws_s3_bucket_versioning" "logs" {
+    bucket = "4j9rrfwu"
+    id     = "7ka4ojfg"
+    region = "9oo0flc0"
+
+    versioning_configuration {
+        mfa_delete = "g5xco4wy"
+        status     = "Enabled"
+    }
+}
+# module.org_cloudtrail.data.aws_caller_identity.current:
+data "aws_caller_identity" "current" {
+    account_id = "222222222222"
+    arn        = "j3ysf23w"
+    id         = "zwj4z8dn"
+    user_id    = "e8gexnip"
+}
+
+# module.org_cloudtrail.data.aws_region.current:
+data "aws_region" "current" {
+    description = "gx4c6w1h"
+    endpoint    = "v6lktrer"
+    id          = "banzh98q"
+    name        = "us-east-1"
+    region      = "us-east-1"
+}
+
+# module.org_cloudtrail.aws_cloudtrail.org:
+resource "aws_cloudtrail" "org" {
+    arn                           = "9j7j2y2q"
+    cloud_watch_logs_group_arn    = "arn:aws:logs:us-east-1:222222222222:log-group:/aws/cloudtrail/org-trail:*"
+    cloud_watch_logs_role_arn     = "arn:aws:iam::222222222222:role/mock"
+    enable_log_file_validation    = true
+    home_region                   = "fgyb6jgj"
+    id                            = "ia0t5ny5"
+    include_global_service_events = true
+    is_multi_region_trail         = true
+    is_organization_trail         = true
+    kms_key_id                    = "arn:aws:kms:us-east-1:333333333333:key/mock"
+    name                          = "org-trail"
+    recursive_logging             = false
+    region                        = "wq984eyq"
+    s3_bucket_name                = "example-lz-org-log-archive"
+    sns_topic_arn                 = "3j62lmv1"
+    tags                          = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                      = {}
+
+    event_selector {
+        include_management_events = true
+        read_write_type           = "All"
+    }
+}
+
+# module.org_cloudtrail.aws_cloudwatch_log_group.trail:
+resource "aws_cloudwatch_log_group" "trail" {
+    arn                         = "arn:aws:logs:us-east-1:222222222222:log-group:/aws/cloudtrail/org-trail"
+    deletion_protection_enabled = false
+    id                          = "i54qkjk4"
+    kms_key_id                  = "arn:aws:kms:us-east-1:222222222222:key/mock"
+    log_group_class             = "vy7ptzfz"
+    name                        = "/aws/cloudtrail/org-trail"
+    name_prefix                 = "11ugsbx9"
+    region                      = "qdu1wzzo"
+    retention_in_days           = 365
+    tags                        = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                    = {}
+}
+
+# module.org_cloudtrail.aws_cloudwatch_log_metric_filter.cis["cloudtrail-config-changes"]:
+resource "aws_cloudwatch_log_metric_filter" "cis" {
+    apply_on_transformed_logs = false
+    id                        = "vbbpndiz"
+    log_group_name            = "/aws/cloudtrail/org-trail"
+    name                      = "cis-cloudtrail-config-changes"
+    pattern                   = "{ ($.eventName = CreateTrail) || ($.eventName = UpdateTrail) || ($.eventName = DeleteTrail) || ($.eventName = StartLogging) || ($.eventName = StopLogging) }"
+    region                    = "k4pazwf3"
+
+    metric_transformation {
+        name      = "cloudtrail-config-changes"
+        namespace = "LZ/CISBenchmark"
+        value     = "1"
+    }
+}
+
+# module.org_cloudtrail.aws_cloudwatch_log_metric_filter.cis["console-login-without-mfa"]:
+resource "aws_cloudwatch_log_metric_filter" "cis" {
+    apply_on_transformed_logs = false
+    id                        = "kym3aps8"
+    log_group_name            = "/aws/cloudtrail/org-trail"
+    name                      = "cis-console-login-without-mfa"
+    pattern                   = "{ ($.eventName = \"ConsoleLogin\") && ($.additionalEventData.MFAUsed != \"Yes\") && ($.userIdentity.type = \"IAMUser\") && ($.responseElements.ConsoleLogin = \"Success\") }"
+    region                    = "d76hd06h"
+
+    metric_transformation {
+        name      = "console-login-without-mfa"
+        namespace = "LZ/CISBenchmark"
+        value     = "1"
+    }
+}
+
+# module.org_cloudtrail.aws_cloudwatch_log_metric_filter.cis["iam-policy-changes"]:
+resource "aws_cloudwatch_log_metric_filter" "cis" {
+    apply_on_transformed_logs = false
+    id                        = "nncdake5"
+    log_group_name            = "/aws/cloudtrail/org-trail"
+    name                      = "cis-iam-policy-changes"
+    pattern                   = "{ ($.eventSource = iam.amazonaws.com) && (($.eventName = Put*Policy) || ($.eventName = Delete*Policy) || ($.eventName = Attach*Policy) || ($.eventName = Detach*Policy) || ($.eventName = CreatePolicy*)) }"
+    region                    = "wb4sj2ou"
+
+    metric_transformation {
+        name      = "iam-policy-changes"
+        namespace = "LZ/CISBenchmark"
+        value     = "1"
+    }
+}
+
+# module.org_cloudtrail.aws_cloudwatch_log_metric_filter.cis["organizations-changes"]:
+resource "aws_cloudwatch_log_metric_filter" "cis" {
+    apply_on_transformed_logs = false
+    id                        = "6sjuce5n"
+    log_group_name            = "/aws/cloudtrail/org-trail"
+    name                      = "cis-organizations-changes"
+    pattern                   = "{ ($.eventSource = organizations.amazonaws.com) && (($.eventName = AttachPolicy) || ($.eventName = DetachPolicy) || ($.eventName = UpdatePolicy) || ($.eventName = CreatePolicy) || ($.eventName = DeletePolicy) || ($.eventName = MoveAccount)) }"
+    region                    = "mtotvmmb"
+
+    metric_transformation {
+        name      = "organizations-changes"
+        namespace = "LZ/CISBenchmark"
+        value     = "1"
+    }
+}
+
+# module.org_cloudtrail.aws_cloudwatch_log_metric_filter.cis["root-account-usage"]:
+resource "aws_cloudwatch_log_metric_filter" "cis" {
+    apply_on_transformed_logs = false
+    id                        = "ttwv5n4c"
+    log_group_name            = "/aws/cloudtrail/org-trail"
+    name                      = "cis-root-account-usage"
+    pattern                   = "{ $.userIdentity.type = \"Root\" && $.userIdentity.invokedBy NOT EXISTS && $.eventType != \"AwsServiceEvent\" }"
+    region                    = "506pky37"
+
+    metric_transformation {
+        name      = "root-account-usage"
+        namespace = "LZ/CISBenchmark"
+        value     = "1"
+    }
+}
+
+# module.org_cloudtrail.aws_cloudwatch_log_metric_filter.cis["security-group-changes"]:
+resource "aws_cloudwatch_log_metric_filter" "cis" {
+    apply_on_transformed_logs = false
+    id                        = "yr7x8w7x"
+    log_group_name            = "/aws/cloudtrail/org-trail"
+    name                      = "cis-security-group-changes"
+    pattern                   = "{ ($.eventName = AuthorizeSecurityGroupIngress) || ($.eventName = AuthorizeSecurityGroupEgress) || ($.eventName = RevokeSecurityGroupIngress) || ($.eventName = CreateSecurityGroup) || ($.eventName = DeleteSecurityGroup) }"
+    region                    = "a4tr9afc"
+
+    metric_transformation {
+        name      = "security-group-changes"
+        namespace = "LZ/CISBenchmark"
+        value     = "1"
+    }
+}
+
+# module.org_cloudtrail.aws_cloudwatch_log_metric_filter.cis["unauthorized-api-calls"]:
+resource "aws_cloudwatch_log_metric_filter" "cis" {
+    apply_on_transformed_logs = false
+    id                        = "d8kbrtz8"
+    log_group_name            = "/aws/cloudtrail/org-trail"
+    name                      = "cis-unauthorized-api-calls"
+    pattern                   = "{ ($.errorCode = \"*UnauthorizedOperation\") || ($.errorCode = \"AccessDenied*\") }"
+    region                    = "ohv9ze0o"
+
+    metric_transformation {
+        name      = "unauthorized-api-calls"
+        namespace = "LZ/CISBenchmark"
+        value     = "1"
+    }
+}
+
+# module.org_cloudtrail.aws_cloudwatch_metric_alarm.cis["cloudtrail-config-changes"]:
+resource "aws_cloudwatch_metric_alarm" "cis" {
+    alarm_actions                         = [
+        "arn:aws:sns:us-east-1:222222222222:lz-security-alerts",
+    ]
+    alarm_description                     = "CloudTrail stopped, deleted or modified"
+    alarm_name                            = "cis-cloudtrail-config-changes"
+    arn                                   = "fzbsoy5f"
+    comparison_operator                   = "GreaterThanOrEqualToThreshold"
+    evaluate_low_sample_count_percentiles = "rdw7hhvc"
+    evaluation_periods                    = 1
+    id                                    = "w2ah9ml0"
+    metric_name                           = "cloudtrail-config-changes"
+    namespace                             = "LZ/CISBenchmark"
+    period                                = 300
+    region                                = "dmtdmin2"
+    statistic                             = "Sum"
+    tags                                  = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                              = {}
+    threshold                             = 1
+    treat_missing_data                    = "notBreaching"
+}
+
+# module.org_cloudtrail.aws_cloudwatch_metric_alarm.cis["console-login-without-mfa"]:
+resource "aws_cloudwatch_metric_alarm" "cis" {
+    alarm_actions                         = [
+        "arn:aws:sns:us-east-1:222222222222:lz-security-alerts",
+    ]
+    alarm_description                     = "Console sign-in without MFA"
+    alarm_name                            = "cis-console-login-without-mfa"
+    arn                                   = "iwbqe3x4"
+    comparison_operator                   = "GreaterThanOrEqualToThreshold"
+    evaluate_low_sample_count_percentiles = "1jsklugq"
+    evaluation_periods                    = 1
+    id                                    = "94t5u9t0"
+    metric_name                           = "console-login-without-mfa"
+    namespace                             = "LZ/CISBenchmark"
+    period                                = 300
+    region                                = "yu9owk8v"
+    statistic                             = "Sum"
+    tags                                  = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                              = {}
+    threshold                             = 1
+    treat_missing_data                    = "notBreaching"
+}
+
+# module.org_cloudtrail.aws_cloudwatch_metric_alarm.cis["iam-policy-changes"]:
+resource "aws_cloudwatch_metric_alarm" "cis" {
+    alarm_actions                         = [
+        "arn:aws:sns:us-east-1:222222222222:lz-security-alerts",
+    ]
+    alarm_description                     = "IAM policy created/changed/attached"
+    alarm_name                            = "cis-iam-policy-changes"
+    arn                                   = "iat4zj6m"
+    comparison_operator                   = "GreaterThanOrEqualToThreshold"
+    evaluate_low_sample_count_percentiles = "bh0js4go"
+    evaluation_periods                    = 1
+    id                                    = "ok5nfk3y"
+    metric_name                           = "iam-policy-changes"
+    namespace                             = "LZ/CISBenchmark"
+    period                                = 300
+    region                                = "8dcl3c45"
+    statistic                             = "Sum"
+    tags                                  = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                              = {}
+    threshold                             = 1
+    treat_missing_data                    = "notBreaching"
+}
+
+# module.org_cloudtrail.aws_cloudwatch_metric_alarm.cis["organizations-changes"]:
+resource "aws_cloudwatch_metric_alarm" "cis" {
+    alarm_actions                         = [
+        "arn:aws:sns:us-east-1:222222222222:lz-security-alerts",
+    ]
+    alarm_description                     = "Organizations / SCP changes"
+    alarm_name                            = "cis-organizations-changes"
+    arn                                   = "vnthjfge"
+    comparison_operator                   = "GreaterThanOrEqualToThreshold"
+    evaluate_low_sample_count_percentiles = "8qibbbf0"
+    evaluation_periods                    = 1
+    id                                    = "cn76dbd9"
+    metric_name                           = "organizations-changes"
+    namespace                             = "LZ/CISBenchmark"
+    period                                = 300
+    region                                = "p8mrqrl6"
+    statistic                             = "Sum"
+    tags                                  = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                              = {}
+    threshold                             = 1
+    treat_missing_data                    = "notBreaching"
+}
+
+# module.org_cloudtrail.aws_cloudwatch_metric_alarm.cis["root-account-usage"]:
+resource "aws_cloudwatch_metric_alarm" "cis" {
+    alarm_actions                         = [
+        "arn:aws:sns:us-east-1:222222222222:lz-security-alerts",
+    ]
+    alarm_description                     = "Root user activity"
+    alarm_name                            = "cis-root-account-usage"
+    arn                                   = "8bjslfgq"
+    comparison_operator                   = "GreaterThanOrEqualToThreshold"
+    evaluate_low_sample_count_percentiles = "yziboxkn"
+    evaluation_periods                    = 1
+    id                                    = "jh6uckrt"
+    metric_name                           = "root-account-usage"
+    namespace                             = "LZ/CISBenchmark"
+    period                                = 300
+    region                                = "e2g077dp"
+    statistic                             = "Sum"
+    tags                                  = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                              = {}
+    threshold                             = 1
+    treat_missing_data                    = "notBreaching"
+}
+
+# module.org_cloudtrail.aws_cloudwatch_metric_alarm.cis["security-group-changes"]:
+resource "aws_cloudwatch_metric_alarm" "cis" {
+    alarm_actions                         = [
+        "arn:aws:sns:us-east-1:222222222222:lz-security-alerts",
+    ]
+    alarm_description                     = "Security group rules changed"
+    alarm_name                            = "cis-security-group-changes"
+    arn                                   = "diuyc6tp"
+    comparison_operator                   = "GreaterThanOrEqualToThreshold"
+    evaluate_low_sample_count_percentiles = "5seq16nj"
+    evaluation_periods                    = 1
+    id                                    = "vhy9kof8"
+    metric_name                           = "security-group-changes"
+    namespace                             = "LZ/CISBenchmark"
+    period                                = 300
+    region                                = "vgt8c17v"
+    statistic                             = "Sum"
+    tags                                  = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                              = {}
+    threshold                             = 1
+    treat_missing_data                    = "notBreaching"
+}
+
+# module.org_cloudtrail.aws_cloudwatch_metric_alarm.cis["unauthorized-api-calls"]:
+resource "aws_cloudwatch_metric_alarm" "cis" {
+    alarm_actions                         = [
+        "arn:aws:sns:us-east-1:222222222222:lz-security-alerts",
+    ]
+    alarm_description                     = "AccessDenied / UnauthorizedOperation spikes"
+    alarm_name                            = "cis-unauthorized-api-calls"
+    arn                                   = "tmjnrtbf"
+    comparison_operator                   = "GreaterThanOrEqualToThreshold"
+    evaluate_low_sample_count_percentiles = "e8t09rp6"
+    evaluation_periods                    = 1
+    id                                    = "ofg77q1v"
+    metric_name                           = "unauthorized-api-calls"
+    namespace                             = "LZ/CISBenchmark"
+    period                                = 300
+    region                                = "lqxq1z7c"
+    statistic                             = "Sum"
+    tags                                  = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                              = {}
+    threshold                             = 1
+    treat_missing_data                    = "notBreaching"
+}
+
+# module.org_cloudtrail.aws_iam_role.trail_to_cwl:
+resource "aws_iam_role" "trail_to_cwl" {
+    arn                 = "arn:aws:iam::222222222222:role/mock"
+    assume_role_policy  = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Condition = {
+                        StringEquals = {
+                            "aws:SourceAccount" = "222222222222"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "cloudtrail.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date         = "7w0ondzr"
+    id                  = "sicpf23q"
+    managed_policy_arns = []
+    name                = "LZ-CloudTrailToCloudWatchLogs"
+    name_prefix         = "d36px6eh"
+    tags                = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all            = {}
+    unique_id           = "ys8juc9c"
+}
+
+# module.org_cloudtrail.aws_iam_role_policy.trail_to_cwl:
+resource "aws_iam_role_policy" "trail_to_cwl" {
+    id          = "cx13thcs"
+    name        = "write-trail-log-group"
+    name_prefix = "3vnc3t28"
+    policy      = jsonencode(
+        {
+            Statement = [
+                {
+                    Action   = [
+                        "logs:CreateLogStream",
+                        "logs:PutLogEvents",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "arn:aws:logs:us-east-1:222222222222:log-group:/aws/cloudtrail/org-trail:*"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    role        = "sicpf23q"
+}
+
+# module.org_cloudtrail.aws_kms_key.security:
+resource "aws_kms_key" "security" {
+    arn                     = "arn:aws:kms:us-east-1:222222222222:key/mock"
+    description             = "CMK for security alerting (CloudWatch Logs + SNS)"
+    enable_key_rotation     = true
+    id                      = "ppjy7gcx"
+    key_id                  = "b7fe8ik0"
+    multi_region            = false
+    policy                  = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "kms:*"
+                    Effect    = "Allow"
+                    Principal = {
+                        AWS = "arn:aws:iam::222222222222:root"
+                    }
+                    Resource  = "*"
+                    Sid       = "KeyAdministration"
+                },
+                {
+                    Action    = [
+                        "kms:Encrypt*",
+                        "kms:Decrypt*",
+                        "kms:ReEncrypt*",
+                        "kms:GenerateDataKey*",
+                        "kms:Describe*",
+                    ]
+                    Condition = {
+                        ArnLike = {
+                            "kms:EncryptionContext:aws:logs:arn" = "arn:aws:logs:us-east-1:222222222222:log-group:*"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "logs.us-east-1.amazonaws.com"
+                    }
+                    Resource  = "*"
+                    Sid       = "CloudWatchLogs"
+                },
+                {
+                    Action    = [
+                        "kms:Decrypt",
+                        "kms:GenerateDataKey*",
+                    ]
+                    Condition = {
+                        StringEquals = {
+                            "aws:SourceAccount" = "222222222222"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "cloudwatch.amazonaws.com"
+                    }
+                    Resource  = "*"
+                    Sid       = "CloudWatchAlarmsToSns"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    region                  = "xowcfbh9"
+    rotation_period_in_days = 0
+    tags                    = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all                = {}
+}
+
+# module.org_cloudtrail.aws_sns_topic.security_alerts:
+resource "aws_sns_topic" "security_alerts" {
+    arn                    = "arn:aws:sns:us-east-1:222222222222:lz-security-alerts"
+    beginning_archive_time = "t6zl3x7w"
+    fifo_throughput_scope  = "jvix77tx"
+    id                     = "4z15dp31"
+    kms_master_key_id      = "arn:aws:kms:us-east-1:222222222222:key/mock"
+    maximum_message_size   = 0
+    name                   = "lz-security-alerts"
+    name_prefix            = "gguzqpd3"
+    owner                  = "sjf70ve2"
+    policy                 = "mqh6ae5z"
+    region                 = "vmsffdf3"
+    signature_version      = 0
+    tags                   = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all               = {}
+    tracing_config         = "h76wz2jl"
+}
+# module.organization.aws_organizations_account.this["audit"]:
+resource "aws_organizations_account" "this" {
+    arn               = "gbyrnq41"
+    close_on_deletion = false
+    email             = "aws+audit@example.com"
+    govcloud_id       = "psyylzzk"
+    id                = "999999999999"
+    joined_method     = "hnblihh7"
+    joined_timestamp  = "pjxh1o6w"
+    name              = "audit"
+    parent_id         = "ou-mock-abcdefgh"
+    role_name         = "OrganizationAccountAccessRole"
+    state             = "izlkbbzm"
+    status            = "382jpla8"
+    tags              = {
+        "AccountKey" = "audit"
+        "DataClass"  = "internal"
+        "ManagedBy"  = "terraform"
+        "Stack"      = "landing-zone"
+    }
+    tags_all          = {}
+}
+
+# module.organization.aws_organizations_account.this["log_archive"]:
+resource "aws_organizations_account" "this" {
+    arn               = "du0qquy5"
+    close_on_deletion = false
+    email             = "aws+log-archive@example.com"
+    govcloud_id       = "47dmndix"
+    id                = "999999999999"
+    joined_method     = "bhvrsoh0"
+    joined_timestamp  = "wahpzv2f"
+    name              = "log-archive"
+    parent_id         = "ou-mock-abcdefgh"
+    role_name         = "OrganizationAccountAccessRole"
+    state             = "wpe89bpq"
+    status            = "bwgdallq"
+    tags              = {
+        "AccountKey" = "log_archive"
+        "DataClass"  = "internal"
+        "ManagedBy"  = "terraform"
+        "Stack"      = "landing-zone"
+    }
+    tags_all          = {}
+}
+
+# module.organization.aws_organizations_account.this["security"]:
+resource "aws_organizations_account" "this" {
+    arn               = "clhj5bhq"
+    close_on_deletion = false
+    email             = "aws+security@example.com"
+    govcloud_id       = "11q1mcp3"
+    id                = "999999999999"
+    joined_method     = "4rcg7ys3"
+    joined_timestamp  = "cl7vytec"
+    name              = "security"
+    parent_id         = "ou-mock-abcdefgh"
+    role_name         = "OrganizationAccountAccessRole"
+    state             = "0zg2hfw1"
+    status            = "5v5vxykw"
+    tags              = {
+        "AccountKey" = "security"
+        "DataClass"  = "internal"
+        "ManagedBy"  = "terraform"
+        "Stack"      = "landing-zone"
+    }
+    tags_all          = {}
+}
+
+# module.organization.aws_organizations_account.this["workload_dev"]:
+resource "aws_organizations_account" "this" {
+    arn               = "jqzkdt5f"
+    close_on_deletion = false
+    email             = "aws+dev@example.com"
+    govcloud_id       = "ffz7sord"
+    id                = "999999999999"
+    joined_method     = "e08mqiw2"
+    joined_timestamp  = "7vviqaer"
+    name              = "workload-dev"
+    parent_id         = "ou-mock-abcdefgh"
+    role_name         = "OrganizationAccountAccessRole"
+    state             = "mzlfil5m"
+    status            = "eia86833"
+    tags              = {
+        "AccountKey" = "workload_dev"
+        "DataClass"  = "internal"
+        "ManagedBy"  = "terraform"
+        "Stack"      = "landing-zone"
+    }
+    tags_all          = {}
+}
+
+# module.organization.aws_organizations_account.this["workload_prd"]:
+resource "aws_organizations_account" "this" {
+    arn               = "e2l5rxss"
+    close_on_deletion = false
+    email             = "aws+prod@example.com"
+    govcloud_id       = "fylcz7qq"
+    id                = "999999999999"
+    joined_method     = "cluk45ix"
+    joined_timestamp  = "r2y8icxp"
+    name              = "workload-prod"
+    parent_id         = "ou-mock-abcdefgh"
+    role_name         = "OrganizationAccountAccessRole"
+    state             = "6ea77pa1"
+    status            = "7caftgsa"
+    tags              = {
+        "AccountKey" = "workload_prd"
+        "DataClass"  = "internal"
+        "ManagedBy"  = "terraform"
+        "Stack"      = "landing-zone"
+    }
+    tags_all          = {}
+}
+
+# module.organization.aws_organizations_delegated_administrator.this["cloudtrail.amazonaws.com"]:
+resource "aws_organizations_delegated_administrator" "this" {
+    account_id              = "999999999999"
+    arn                     = "nypnaep0"
+    delegation_enabled_date = "34kosk1h"
+    email                   = "ril98j6e"
+    id                      = "p26aiyss"
+    joined_method           = "q3ox9lqp"
+    joined_timestamp        = "111jwzhd"
+    name                    = "x2m9zutn"
+    service_principal       = "cloudtrail.amazonaws.com"
+    status                  = "f3bvbhc5"
+}
+
+# module.organization.aws_organizations_delegated_administrator.this["config.amazonaws.com"]:
+resource "aws_organizations_delegated_administrator" "this" {
+    account_id              = "999999999999"
+    arn                     = "fj7pv1zw"
+    delegation_enabled_date = "qdvukcqy"
+    email                   = "uxntrjcc"
+    id                      = "c9nx9kx4"
+    joined_method           = "9e0qfq5j"
+    joined_timestamp        = "ne2cfiux"
+    name                    = "udater0k"
+    service_principal       = "config.amazonaws.com"
+    status                  = "li4tml87"
+}
+
+# module.organization.aws_organizations_organization.this:
+resource "aws_organizations_organization" "this" {
+    accounts                      = []
+    arn                           = "2mj752eu"
+    aws_service_access_principals = [
+        "access-analyzer.amazonaws.com",
+        "cloudtrail.amazonaws.com",
+        "config-multiaccountsetup.amazonaws.com",
+        "config.amazonaws.com",
+        "sso.amazonaws.com",
+    ]
+    enabled_policy_types          = [
+        "SERVICE_CONTROL_POLICY",
+    ]
+    feature_set                   = "ALL"
+    id                            = "o-mock123456"
+    master_account_arn            = "dyq9kr8k"
+    master_account_email          = "ax3m6jz1"
+    master_account_id             = "x3aa5dv0"
+    master_account_name           = "q6phsrvt"
+    non_master_accounts           = []
+    roots                         = [
+        {
+            arn          = "arn:aws:organizations::111111111111:root/o-mock123456/r-mock"
+            id           = "r-mock"
+            name         = "Root"
+            policy_types = []
+        },
+    ]
+}
+
+# module.organization.aws_organizations_organizational_unit.child["nonprod"]:
+resource "aws_organizations_organizational_unit" "child" {
+    accounts  = []
+    arn       = "bs7zfa3w"
+    id        = "ou-mock-abcdefgh"
+    name      = "NonProd"
+    parent_id = "ou-mock-abcdefgh"
+    tags      = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all  = {}
+}
+
+# module.organization.aws_organizations_organizational_unit.child["prod"]:
+resource "aws_organizations_organizational_unit" "child" {
+    accounts  = []
+    arn       = "uq57fdo0"
+    id        = "ou-mock-abcdefgh"
+    name      = "Prod"
+    parent_id = "ou-mock-abcdefgh"
+    tags      = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all  = {}
+}
+
+# module.organization.aws_organizations_organizational_unit.top["security"]:
+resource "aws_organizations_organizational_unit" "top" {
+    accounts  = []
+    arn       = "r1o98gdv"
+    id        = "ou-mock-abcdefgh"
+    name      = "Security"
+    parent_id = "r-mock"
+    tags      = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all  = {}
+}
+
+# module.organization.aws_organizations_organizational_unit.top["suspended"]:
+resource "aws_organizations_organizational_unit" "top" {
+    accounts  = []
+    arn       = "n04bw65k"
+    id        = "ou-mock-abcdefgh"
+    name      = "Suspended"
+    parent_id = "r-mock"
+    tags      = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all  = {}
+}
+
+# module.organization.aws_organizations_organizational_unit.top["workloads"]:
+resource "aws_organizations_organizational_unit" "top" {
+    accounts  = []
+    arn       = "anbs4yf5"
+    id        = "ou-mock-abcdefgh"
+    name      = "Workloads"
+    parent_id = "r-mock"
+    tags      = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all  = {}
+}
+
+# module.organization.aws_organizations_policy.scp["deny-ec2-unapproved-regions"]:
+resource "aws_organizations_policy" "scp" {
+    arn         = "6suigcfz"
+    content     = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "ec2:RunInstances"
+                    Condition = {
+                        ArnNotLike      = {
+                            "aws:PrincipalArn" = [
+                                "arn:aws:iam::*:role/LZ-BreakGlass",
+                            ]
+                        }
+                        StringNotEquals = {
+                            "aws:RequestedRegion" = [
+                                "us-east-1",
+                            ]
+                        }
+                    }
+                    Effect    = "Deny"
+                    Resource  = "*"
+                    Sid       = "DenyRunInstancesOutsideUsEast1"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    description = "EC2 instances only in us-east-1"
+    id          = "p-mockpol1"
+    name        = "deny-ec2-unapproved-regions"
+    tags        = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all    = {}
+    type        = "SERVICE_CONTROL_POLICY"
+}
+
+# module.organization.aws_organizations_policy.scp["deny-iam-access-keys"]:
+resource "aws_organizations_policy" "scp" {
+    arn         = "s1i8g2ao"
+    content     = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = [
+                        "iam:CreateAccessKey",
+                        "iam:UpdateAccessKey",
+                    ]
+                    Condition = {
+                        ArnNotLike = {
+                            "aws:PrincipalArn" = [
+                                "arn:aws:iam::*:role/LZ-PlatformAdmin",
+                                "arn:aws:iam::*:role/LZ-BreakGlass",
+                            ]
+                        }
+                    }
+                    Effect    = "Deny"
+                    Resource  = "*"
+                    Sid       = "DenyLongLivedAccessKeysForNonAdmins"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    description = "No long-lived IAM access keys except for platform admins"
+    id          = "p-mockpol1"
+    name        = "deny-iam-access-keys"
+    tags        = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all    = {}
+    type        = "SERVICE_CONTROL_POLICY"
+}
+
+# module.organization.aws_organizations_policy.scp["deny-root-user"]:
+resource "aws_organizations_policy" "scp" {
+    arn         = "od8dk5b9"
+    content     = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "*"
+                    Condition = {
+                        ArnLike = {
+                            "aws:PrincipalArn" = [
+                                "arn:aws:iam::*:root",
+                            ]
+                        }
+                    }
+                    Effect    = "Deny"
+                    Resource  = "*"
+                    Sid       = "DenyAllActionsByMemberAccountRootUser"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    description = "Member-account root users cannot act"
+    id          = "p-mockpol1"
+    name        = "deny-root-user"
+    tags        = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all    = {}
+    type        = "SERVICE_CONTROL_POLICY"
+}
+
+# module.organization.aws_organizations_policy.scp["protect-security-baseline"]:
+resource "aws_organizations_policy" "scp" {
+    arn         = "ropl3ou8"
+    content     = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = [
+                        "cloudtrail:StopLogging",
+                        "cloudtrail:DeleteTrail",
+                        "cloudtrail:UpdateTrail",
+                        "cloudtrail:PutEventSelectors",
+                        "config:StopConfigurationRecorder",
+                        "config:DeleteConfigurationRecorder",
+                        "config:DeleteDeliveryChannel",
+                        "config:DeleteConfigurationAggregator",
+                        "access-analyzer:DeleteAnalyzer",
+                    ]
+                    Condition = {
+                        ArnNotLike = {
+                            "aws:PrincipalArn" = [
+                                "arn:aws:iam::*:role/LZ-PlatformAdmin",
+                                "arn:aws:iam::*:role/LZ-BreakGlass",
+                            ]
+                        }
+                    }
+                    Effect    = "Deny"
+                    Resource  = "*"
+                    Sid       = "ProtectAuditTrailAndConfig"
+                },
+                {
+                    Action   = "organizations:LeaveOrganization"
+                    Effect   = "Deny"
+                    Resource = "*"
+                    Sid      = "DenyLeavingTheOrganization"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    description = "CloudTrail/Config/Access Analyzer cannot be disabled; accounts cannot leave the org"
+    id          = "p-mockpol1"
+    name        = "protect-security-baseline"
+    tags        = {
+        "DataClass" = "internal"
+        "ManagedBy" = "terraform"
+        "Stack"     = "landing-zone"
+    }
+    tags_all    = {}
+    type        = "SERVICE_CONTROL_POLICY"
+}
+
+# module.organization.aws_organizations_policy_attachment.scp["deny-ec2-unapproved-regions:workloads"]:
+resource "aws_organizations_policy_attachment" "scp" {
+    id        = "hm3k5n51"
+    policy_id = "p-mockpol1"
+    target_id = "ou-mock-abcdefgh"
+}
+
+# module.organization.aws_organizations_policy_attachment.scp["deny-iam-access-keys:security"]:
+resource "aws_organizations_policy_attachment" "scp" {
+    id        = "3nfg7j4i"
+    policy_id = "p-mockpol1"
+    target_id = "ou-mock-abcdefgh"
+}
+
+# module.organization.aws_organizations_policy_attachment.scp["deny-iam-access-keys:workloads"]:
+resource "aws_organizations_policy_attachment" "scp" {
+    id        = "cplyr3t0"
+    policy_id = "p-mockpol1"
+    target_id = "ou-mock-abcdefgh"
+}
+
+# module.organization.aws_organizations_policy_attachment.scp["deny-root-user:root"]:
+resource "aws_organizations_policy_attachment" "scp" {
+    id        = "sidw1mxw"
+    policy_id = "p-mockpol1"
+    target_id = "r-mock"
+}
+
+# module.organization.aws_organizations_policy_attachment.scp["protect-security-baseline:root"]:
+resource "aws_organizations_policy_attachment" "scp" {
+    id        = "zqs6do00"
+    policy_id = "p-mockpol1"
+    target_id = "r-mock"
+}
+
+
+Outputs:
+
+account_ids = {
+    audit        = "999999999999"
+    log_archive  = "999999999999"
+    security     = "999999999999"
+    workload_dev = "999999999999"
+    workload_prd = "999999999999"
+}
+cis_alarms = [
+    "cis-cloudtrail-config-changes",
+    "cis-console-login-without-mfa",
+    "cis-iam-policy-changes",
+    "cis-organizations-changes",
+    "cis-root-account-usage",
+    "cis-security-group-changes",
+    "cis-unauthorized-api-calls",
+]
+config_rules = [
+    "access-keys-rotated",
+    "cloudtrail-enabled",
+    "encrypted-volumes",
+    "iam-root-access-key-check",
+    "iam-user-mfa-enabled",
+    "restricted-ssh",
+    "root-account-mfa-enabled",
+    "s3-bucket-public-read-prohibited",
+    "s3-bucket-ssl-requests-only",
+]
+log_bucket = "example-lz-org-log-archive"
+org_trail_arn = "9j7j2y2q"
+organization_id = "o-mock123456"
+scp_attachments = [
+    "deny-ec2-unapproved-regions:workloads",
+    "deny-iam-access-keys:security",
+    "deny-iam-access-keys:workloads",
+    "deny-root-user:root",
+    "protect-security-baseline:root",
+]
+
+tests/landing_zone.tftest.hcl... tearing down
+tests/landing_zone.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.

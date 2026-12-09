@@ -1,0 +1,30 @@
+name: iac-validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: fmt · validate · test · tflint · checkov · conftest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run full offline validation (no AWS credentials used)
+        run: bash scripts/validate.sh
+      - name: Upload Checkov SARIF to code scanning
+        if: always() && github.event.repository.private == false
+        uses: github/codeql-action/upload-sarif@df409f7d9260372bd5f19e5b04e83cb3c43714ae # v3.27.9
+        with:
+          sarif_file: evidence/checkov.sarif
+          category: checkov
+      - uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
+        if: always()
+        with:
+          name: iac-evidence
+          path: evidence/

@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyRunInstancesOutsideUsEast1",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": { "aws:RequestedRegion": ["us-east-1"] },
+        "ArnNotLike": { "aws:PrincipalArn": ["arn:aws:iam::*:role/LZ-BreakGlass"] }
+      }
+    }
+  ]
+}

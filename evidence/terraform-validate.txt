@@ -1,0 +1,11 @@
+bootstrap                        Success! The configuration is valid.
+environments/dev                 Success! The configuration is valid.
+environments/organization        Success! The configuration is valid.
+environments/prod                Success! The configuration is valid.
+modules/config-aggregator        Success! The configuration is valid.
+modules/config-recorder          Success! The configuration is valid.
+modules/iam-baseline             Success! The configuration is valid.
+modules/log-archive              Success! The configuration is valid.
+modules/monitoring               Success! The configuration is valid.
+modules/org-cloudtrail           Success! The configuration is valid.
+modules/organization             Success! The configuration is valid.

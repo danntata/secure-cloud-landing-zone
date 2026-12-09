@@ -1,0 +1,83 @@
+### modules/config-aggregator
+tests/aggregator.tftest.hcl... in progress
+  run "aggregates_all_regions_of_the_org"... pass
+  run "baseline_rules_deployed"... pass
+tests/aggregator.tftest.hcl... tearing down
+tests/aggregator.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+### modules/config-recorder
+tests/recorder.tftest.hcl... in progress
+  run "records_everything_and_is_enabled"... pass
+tests/recorder.tftest.hcl... tearing down
+tests/recorder.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+### modules/iam-baseline
+tests/iam.tftest.hcl... in progress
+  run "network_admin_can_only_create_vpc_and_sg"... pass
+  run "auditor_cannot_read_data"... pass
+  run "roles_require_mfa_and_short_sessions"... pass
+  run "strong_password_policy"... pass
+tests/iam.tftest.hcl... tearing down
+tests/iam.tftest.hcl... pass
+
+Success! 4 passed, 0 failed.
+### modules/log-archive
+tests/log_archive.tftest.hcl... in progress
+  run "bucket_is_versioned_kms_encrypted_and_private"... pass
+  run "object_lock_enabled_when_requested"... pass
+  run "bucket_policy_enforces_tls_and_scopes_cloudtrail"... pass
+  run "short_retention_rejected"... pass
+tests/log_archive.tftest.hcl... tearing down
+tests/log_archive.tftest.hcl... pass
+
+Success! 4 passed, 0 failed.
+### modules/monitoring
+tests/monitoring.tftest.hcl... in progress
+  run "budget_alerts_at_80_percent_to_sns"... pass
+  run "dashboard_has_cpu_network_and_error_widgets"... pass
+  run "alert_topic_is_cmk_encrypted"... pass
+tests/monitoring.tftest.hcl... tearing down
+tests/monitoring.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+### modules/org-cloudtrail
+tests/cloudtrail.tftest.hcl... in progress
+  run "trail_is_org_wide_multi_region_and_validated"... pass
+  run "trail_streams_to_encrypted_cloudwatch_logs"... pass
+  run "cis_alarms_cover_root_mfa_and_iam"... pass
+tests/cloudtrail.tftest.hcl... tearing down
+tests/cloudtrail.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+### modules/organization
+tests/organization.tftest.hcl... in progress
+  run "org_is_all_features_with_scps_enabled"... pass
+  run "nested_ou_hierarchy"... pass
+  run "accounts_are_never_closed_on_destroy"... pass
+  run "one_attachment_per_policy_target_pair"... pass
+  run "scp_content_is_loaded_from_policy_files"... pass
+tests/organization.tftest.hcl... tearing down
+tests/organization.tftest.hcl... pass
+
+Success! 5 passed, 0 failed.
+### environments/organization
+tests/landing_zone.tftest.hcl... in progress
+  run "stage1_organization_only"... pass
+
+Warning: Resource targeting is in effect
+
+You are creating a plan with the -target option, which means that the result
+of this plan may not represent all of the changes requested by the current
+configuration.
+
+The -target option is not for routine use, and is provided only for
+exceptional situations such as recovering from errors or mistakes, or when
+Terraform specifically suggests to use it as part of an error message.
+
+  run "full_landing_zone"... pass
+tests/landing_zone.tftest.hcl... tearing down
+tests/landing_zone.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
